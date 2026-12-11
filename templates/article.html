@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Critical OpenSSL Vulnerability - CyberNews</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>🛡️ CyberNews</h1>
+        <p>Your Cybersecurity Intelligence Dashboard</p>
+
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('home') }}#latest">Latest News</a>
+            <a href="{{ url_for('home') }}#categories">Categories</a>
+            <a href="{{ url_for('home') }}#about">About</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <p>
+            <a href="index.html">Home</a> →
+            <span>Vulnerabilities</span>
+        </p>
+
+        <article class="article-detail">
+
+            <span>VULNERABILITIES</span>
+
+            <h1>
+                Critical OpenSSL Zero-Day Under Active Exploit
+            </h1>
+
+            <p class="article-meta">
+                SecurityWeek | December 7, 2026 | 98,700 reads
+            </p>
+
+            <p class="article-author">By CyberNews Editorial Team</p>
+
+            <p class="article-description">
+                Maintainers released an emergency update addressing
+                a serious security vulnerability in OpenSSL.
+            </p>
+
+            <h2>What happened?</h2>
+
+            <p>
+                Security researchers reported a critical vulnerability
+                affecting OpenSSL, a widely used software library that
+                helps secure internet communications.
+            </p>
+
+            <p>
+                Vulnerabilities in widely used security software can
+                affect web servers, VPN systems and other network
+                infrastructure.
+            </p>
+
+            <h2>Why does it matter?</h2>
+
+            <p>
+                Organizations should monitor security advisories,
+                apply available updates and review systems exposed
+                to the internet.
+            </p>
+
+            <h2>Recommended actions</h2>
+
+            <ul>
+                <li>Check official OpenSSL security advisories.</li>
+                <li>Install security updates from trusted vendors.</li>
+                <li>Monitor systems for suspicious activity.</li>
+                <li>Review exposed servers and network devices.</li>
+            </ul>
+
+            <p>
+                <strong>Source:</strong> SecurityWeek
+            </p>
+
+            <p>
+                This is sample educational content for the CyberNews
+                project, not a verified security advisory.
+            </p>
+
+            <a href="{{ url_for('home') }}">← Back to CyberNews</a>
+
+        </article>
+
+    </main>
+
+    <footer>
+        <h2>CyberNews</h2>
+        <p>Your central dashboard for cybersecurity intelligence.</p>
+        <p>© 2026 CyberNews. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Campaign - CyberNews</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>🛡️ CyberNews</h1>
+        <p>Your Cybersecurity Intelligence Dashboard</p>
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('home') }}#latest">Latest News</a>
+            <a href="{{ url_for('home') }}#categories">Categories</a>
+        </nav>
+    </header>
+
+    <main>
+        <article class="article-detail">
+            <span>PHISHING</span>
+
+            <h1>New Phishing Campaign Targets Online Users</h1>
+
+            <p class="article-meta">
+                SecurityWeek | December 4, 2026
+            </p>
+
+            <p class="article-author">By CyberNews Editorial Team</p>
+
+            <h2>What happened?</h2>
+            <p>
+                Phishing is a type of social engineering attack.
+                Attackers use fraudulent emails, messages or websites
+                to trick people into sharing sensitive information.
+            </p>
+
+            <h2>Why does it matter?</h2>
+            <p>
+                Stolen credentials can allow attackers to access
+                email accounts, business systems and personal data.
+            </p>
+
+            <h2>How can users stay safe?</h2>
+            <ul>
+                <li>Check the sender's email address carefully.</li>
+                <li>Avoid clicking unexpected links.</li>
+                <li>Never share passwords through email.</li>
+                <li>Enable multi-factor authentication.</li>
+                <li>Report suspicious messages to the security team.</li>
+            </ul>
+
+            <p><strong>Note:</strong> This is sample educational content, not a verified news report.</p>
+
+            <a href="{{ url_for('home') }}">← Back to CyberNews</a>
+        </article>
+    </main>
+
+    <footer>
+        <h2>CyberNews</h2>
+        <p>Your central dashboard for cybersecurity intelligence.</p>
+        <p>© 2026 CyberNews. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

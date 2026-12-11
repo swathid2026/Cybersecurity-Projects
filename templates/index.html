@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberNews - Cybersecurity Intelligence</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>🛡️ CyberNews</h1>
+        <p>Your Cybersecurity Intelligence Dashboard</p>
+
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="#latest">Latest News</a>
+            <a href="#categories">Categories</a>
+            <a href="#about">About</a>
+            {% if session.get("username") %}
+                <span>Welcome, {{ session.get("username") }}</span>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+               <a href="{{ url_for('login') }}">Login</a>
+               <a href="{{ url_for('register') }}">Register</a>
+            {% endif %}
+
+            {% if session.get("role") == "admin" %}
+               <a href="{{ url_for('add_article') }}">Add Article</a>
+            {% endif %}
+        </nav>
+
+        <span>● Threat Feed Live</span>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+        <!-- SEARCH -->
+        <section id="search">
+            <h2>Find Cybersecurity News</h2>
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search articles, sources, topics..."
+            >
+        </section>
+
+        <!-- CATEGORIES -->
+        <section id="categories">
+            <h2>Explore Categories</h2>
+
+           <button class="active">All</button>
+           <button>Malware</button>
+           <button>Vulnerabilities</button>
+           <button>Data Breaches</button>
+           <button>Phishing</button>
+           <button>AI Security</button>
+        </section>
+
+        <!-- NEWS DASHBOARD -->
+        <section id="latest">
+            <h2>Latest Cybersecurity News</h2>
+
+            <div class="news-layout">
+
+                <!-- NEWS ARTICLES -->
+                 <div class="news-container" id="newsContainer">
+
+                     {% for article in articles %}
+
+                     <article class="news-card" data-category="{{ article[2] }}">
+
+                         <span>{{ article[2] }}</span>
+
+                         <h3>{{ article[1] }}</h3>
+
+                         <p>{{ article[5] }}</p>
+
+                         <small>{{ article[3] }} | {{ article[4] }}</small>
+
+                         {% if article[2] == "Vulnerabilities" %}
+                            <a href="{{ url_for('article') }}">Read More</a>
+
+                         {% elif article[2] == "Malware" %}
+                             <a href="{{ url_for('malware') }}">Read More</a>
+
+                        {% elif article[2] == "Phishing" %}
+                            <a href="{{ url_for('phishing') }}">Read More</a>
+
+                       {% elif article[2] == "AI Security" %}
+                            <a href="{{ url_for('ai_security') }}">Read More</a>
+                       {% endif %}
+
+               <a href="{{ url_for('edit_article', article_id=article[0]) }}">
+               Edit Article
+               </a>
+               <form method="POST"
+                     action="{{ url_for('delete_article', article_id=article[0]) }}"
+                     onsubmit="return confirm('Are you sure you want to delete this article?');">
+
+                     <button type="submit">Delete Article</button>
+
+               </form>
+
+                     </article>
+
+                    {% endfor %}
+
+                 </div>
+
+                <!-- TRENDING SIDEBAR -->
+                <aside>
+                    <h2>Trending Now</h2>
+
+                    <ol>
+                        <li>Deepfake Video Call Impersonation</li>
+                        <li>Major Ransomware Attack</li>
+                        <li>Critical OpenSSL Vulnerability</li>
+                        <li>New AI Malware Threat</li>
+                        <li>Healthcare Data Breach</li>
+                    </ol>
+                </aside>
+
+            </div>
+        </section>
+
+        <!-- NEWSLETTER -->
+        <section id="newsletter">
+            <h2>Threat Briefing</h2>
+            <p>Get important cybersecurity updates every week.</p>
+
+            <form>
+                <input type="email" placeholder="Enter your email address">
+                <button type="submit">Subscribe Free</button>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="about">
+        <h2>CyberNews</h2>
+        <p>Your central dashboard for cybersecurity intelligence.</p>
+        <p>© 2026 CyberNews. All rights reserved.</p>
+    </footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

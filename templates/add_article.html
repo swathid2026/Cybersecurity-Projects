@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Article - CyberNews</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>CyberNews</h1>
+        <p>Add a New Cybersecurity Article</p>
+
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section>
+            <h2>Add New Article</h2>
+
+            <form class="article-form" method="POST" action="{{ url_for('add_article') }}">
+
+                <label for="title">Article Title</label>
+                <input type="text" id="title" name="title" required>
+
+                <label for="category">Category</label>
+                <select id="category" name="category" required>
+                    <option value="">Select category</option>
+                    <option value="Malware">Malware</option>
+                    <option value="Vulnerabilities">Vulnerabilities</option>
+                    <option value="Phishing">Phishing</option>
+                    <option value="AI Security">AI Security</option>
+                    <option value="Data Breaches">Data Breaches</option>
+                </select>
+
+                <label for="source">News Source</label>
+                <input type="text" id="source" name="source" required>
+
+                <label for="date">Publication Date</label>
+                <input type="date" id="date" name="date">
+
+                <label for="description">Description</label>
+                <textarea id="description"
+                          name="description"
+                          rows="5"
+                          required></textarea>
+
+                <button type="submit">Add Article</button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Article - CyberNews</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>CyberNews</h1>
+        <p>Edit Cybersecurity Article</p>
+
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>Edit Article</h2>
+
+            <form class="article-form" method="POST">
+
+                <label for="title">Article Title</label>
+                <input type="text" id="title" name="title"
+                       value="{{ article[1] }}" required>
+
+                <label for="category">Category</label>
+                <select id="category" name="category" required>
+                    <option value="Malware" {% if article[2] == "Malware" %}selected{% endif %}>Malware</option>
+                    <option value="Vulnerabilities" {% if article[2] == "Vulnerabilities" %}selected{% endif %}>Vulnerabilities</option>
+                    <option value="Phishing" {% if article[2] == "Phishing" %}selected{% endif %}>Phishing</option>
+                    <option value="AI Security" {% if article[2] == "AI Security" %}selected{% endif %}>AI Security</option>
+                    <option value="Data Breaches" {% if article[2] == "Data Breaches" %}selected{% endif %}>Data Breaches</option>
+                </select>
+
+                <label for="source">News Source</label>
+                <input type="text" id="source" name="source"
+                       value="{{ article[3] }}" required>
+
+                <label for="date">Publication Date</label>
+                <input type="date" id="date" name="date"
+                       value="{{ article[4] }}">
+
+                <label for="description">Description</label>
+                <textarea id="description" name="description"
+                          rows="5" required>{{ article[5] }}</textarea>
+
+                <button type="submit">Save Changes</button>
+
+            </form>
+        </section>
+    </main>
+
+</body>
+</html>

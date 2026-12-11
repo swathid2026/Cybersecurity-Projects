@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register - CyberNews</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>CyberNews</h1>
+        <p>Create Your Account</p>
+
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>Register</h2>
+
+            <form class="article-form" method="POST">
+
+                <label for="username">Username</label>
+                <input type="text"
+                       id="username"
+                       name="username"
+                       required>
+
+                <label for="password">Password</label>
+                <input type="password"
+                       id="password"
+                       name="password"
+                       required>
+
+                <button type="submit">Register</button>
+
+            </form>
+        </section>
+    </main>
+
+</body>
+</html>

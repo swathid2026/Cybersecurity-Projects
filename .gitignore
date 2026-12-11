@@ -1,0 +1,27 @@
+# Python virtual environment
+venv/
+env/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Sensitive environment variables
+.env
+
+# Debug and temporary files
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
+cybernews.db
+
+# Temporary debugging scripts
+check_db.py
+check_users.py
+view_articles.py
+view_users.py
+
+# Old backup files
+backup/
